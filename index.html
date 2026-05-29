@@ -1,112 +1,681 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<title>Page Title</title>
-	</head>
-	<body style="background-color:#F0F8FF;">
-		<!-- Write your comments here -->
-    		<!-- This document will help you to create your homework -->
-		<p> Several formats
-    			<ul>
- 	   			<li style="list-style-type:circle;"><b> - Bold text </b></li>
-    				<li style="list-style-type:square;"><strong> - Important text</strong></li>
-    				<li><i> - Italic text </i> </li>
-    				<li><em> - Emphasized text</em></li>
-    				<li><mark> - Marked text </mark></li>
-     			</ul>
-     			<ol>
-    				<li type="A"><small> - Smaller text </small></li>
-    				<li><del> - Deleted text </del></li>
-    				<li type="I"><ins> - Inserted text </ins></li>
-    				<li><sub> - Subscript text </sub></li>
-    				<li type="i"><sup> - Superscript text </sup></li>
-      			</ol>
-		</p>
-		<h1 style="font-family:verdana;font-size:20px;color:green;text-align:center;border:2px solid Tomato;">First Level Heading <br> (New Font Style)</h1>
-        	<h1 style="font-size:30px;">First Level Heading</h1>
-         	<a href="https://www.w3schools.com">This is a link</a> <br>
-         	<a href="https://usbcali.edu.co/">This other a link</a> <br>
-         	<a href="https://www.google.com/">This other a link</a> <br><br><br>
-         	<img src="w3schools.jpg" alt="Text W3Schools.com" width="50" height="60"> 
-     		<a href="https://www.w3schools.com"><img src="w3schools.jpg" alt="W3Schools.com" width="104" height="142"></a> <br><br><br>
-     		<a href="https://www.w3schools.com"><img src="https://promova.com/content/juegos_olimpicos_876ae44ac9.png" alt="Olimpicos" width="154" height="142"></a>
-		<h2 style="color:green;">Second Level Heading</h2>
-		<h3 style="color:brown;">Third Level Heading</h3>
-		<h4 style="color:lightblue;">Fourth Level Heading</h4>
-		<h5>Fifth Level Heading</h5>
-		<h6>Sixth Level Heading</h6>
-		<h7>Seventh Level Heading</h7>
-		<p style="color:red;">This is a paragraph.</p>
-		<p title="I'm a tooltip">This is other <br> paragraph.</p>
-        
-        	<table>
-  			<tr>
-    				<th>Company</th>
-    				<th>Contact</th>
-    				<th>Country</th>
-  			</tr>
-  			<tr>
-    				<td>Alfreds Futterkiste</td>
-    				<td>Maria Anders</td>
-    				<td>Germany</td>
-  			</tr>
-  			<tr>
-    				<td>Centro comercial Moctezuma</td>
-			    	<td>Francisco Chang</td>
-			    	<td>Mexico</td>
-			 </tr>
-			 <tr>
-    				<td>Ernst Handel</td>
-    				<td>Roland Mendel</td>
-    				<td>Austria</td>
-  			</tr>
-  			<tr>
-    				<td>Island Trading</td>
-    				<td>Helen Bennett</td>
-    				<td>UK</td>
-  			</tr>
-  			<tr>
-    				<td>Laughing Bacchus Winecellars</td>
-    				<td>Yoshi Tannamuri</td>
-    				<td>Canada</td>
-  			</tr>
-  			<tr>
-    				<td>Magazzini Alimentari Riuniti</td>
-    				<td>Giovanni Rovelli</td>
-    				<td>Italy</td>
-  			</tr>
-		</table>
-        
-        	<p>
-			This paragraph
-			contains a lot of lines
-			in the source code,
-			but the browser
-			ignores it.
-		</p>
-        
-         	<p>
-			
-            		My Bonnie lies over the ocean.
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Drive SmartFlow — Prototipo</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-primary:#ffffff;--bg-secondary:#f8f9fa;--bg-tertiary:#f1f3f4;
+  --text-primary:#202124;--text-secondary:#5f6368;--text-tertiary:#9aa0a6;
+  --border:#e0e0e0;--border-hover:#bdbdbd;
+  --blue:#1a73e8;--blue-light:#e8f0fe;--blue-text:#1558b0;
+  --green:#34a853;--green-light:#e6f4ea;--green-text:#137333;
+  --red:#ea4335;--red-light:#fce8e6;--red-text:#c5221f;
+  --yellow:#f9ab00;--warn-light:#fef7e0;--warn-text:#b06000;
+  --radius:8px;--radius-lg:12px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg-primary:#1e1e1e;--bg-secondary:#2a2a2a;--bg-tertiary:#333;
+    --text-primary:#e8eaed;--text-secondary:#9aa0a6;--text-tertiary:#5f6368;
+    --border:#444;--border-hover:#666;
+    --blue-light:#1a2940;--blue-text:#8ab4f8;
+    --green-light:#1a2e1f;--green-text:#81c995;
+    --red-light:#2d1b1b;--red-text:#f28b82;
+    --warn-light:#2d2510;--warn-text:#fdd663;
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg-tertiary);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.app{display:flex;width:100%;max-width:960px;height:90vh;min-height:560px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-primary);box-shadow:0 4px 24px rgba(0,0,0,.12)}
+.sidebar{width:196px;min-width:196px;background:var(--bg-secondary);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:12px 0;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:8px;padding:0 14px 16px;font-size:16px;font-weight:600;color:var(--text-primary)}
+.logo i{font-size:24px;color:var(--blue)}
+.btn-new{margin:0 14px 16px;padding:8px 12px;background:var(--blue);color:#fff;border:none;border-radius:var(--radius);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:500}
+.btn-new:hover{background:var(--blue-text)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 14px;font-size:13px;color:var(--text-secondary);cursor:pointer;transition:background .15s;border-radius:0 24px 24px 0;margin-right:12px}
+.nav-item:hover{background:var(--bg-primary)}
+.nav-item.active{background:var(--blue-light);color:var(--blue);font-weight:500}
+.nav-item i{font-size:18px}
+.nav-label{font-size:10px;color:var(--text-tertiary);padding:12px 14px 4px;text-transform:uppercase;letter-spacing:.6px;font-weight:500}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border)}
+.search-box{flex:1;display:flex;align-items:center;gap:8px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:24px;padding:7px 14px;max-width:480px}
+.search-box input{border:none;background:none;outline:none;font-size:13px;color:var(--text-primary);flex:1;min-width:0}
+.search-box input::placeholder{color:var(--text-tertiary)}
+.search-box i{color:var(--text-tertiary);font-size:16px;flex-shrink:0}
+.mic-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--bg-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-secondary);flex-shrink:0}
+.mic-btn:hover{background:var(--bg-secondary)}
+.mic-btn.active{background:var(--red-light);color:var(--red-text)}
+.user-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--blue);cursor:pointer;flex-shrink:0}
+.content{flex:1;overflow-y:auto;padding:18px 20px}
+.screen{display:none}
+.screen.active{display:block}
+.page-header{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.page-header h2{font-size:15px;font-weight:500;color:var(--text-primary)}
+.page-header i{font-size:20px;color:var(--blue)}
+.section-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:10px;cursor:pointer;user-select:none}
+.section-title i.chevron{font-size:16px;transition:transform .2s}
+.section-title i.chevron.open{transform:rotate(0deg)}
+.section-title i.chevron.closed{transform:rotate(-90deg)}
+.folder-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.folder-chip{display:flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--border);border-radius:24px;font-size:12px;color:var(--text-secondary);background:var(--bg-secondary);cursor:pointer}
+.folder-chip:hover{border-color:var(--border-hover)}
+.folder-chip i{font-size:14px;color:var(--yellow)}
+.file-table{width:100%;border-collapse:collapse;font-size:13px}
+.file-table th{font-size:11px;color:var(--text-tertiary);font-weight:400;text-align:left;padding:5px 8px;border-bottom:1px solid var(--border)}
+.file-table td{padding:7px 8px;border-bottom:1px solid var(--border);color:var(--text-primary);vertical-align:middle}
+.file-table tr:last-child td{border-bottom:none}
+.file-table tbody tr:hover td{background:var(--bg-secondary)}
+.fi-pdf{color:var(--red);font-size:15px;margin-right:5px;vertical-align:middle}
+.fi-doc{color:var(--blue);font-size:15px;margin-right:5px;vertical-align:middle}
+.fi-xls{color:var(--green);font-size:15px;margin-right:5px;vertical-align:middle}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:24px;font-size:11px;font-weight:500}
+.badge-blue{background:var(--blue-light);color:var(--blue-text)}
+.badge-green{background:var(--green-light);color:var(--green-text)}
+.badge-red{background:var(--red-light);color:var(--red-text)}
+.badge-warn{background:var(--warn-light);color:var(--warn-text)}
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
+.overlay.hidden{display:none}
+.modal{background:var(--bg-primary);border-radius:var(--radius-lg);padding:22px;width:100%;max-width:420px;border:1px solid var(--border);box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.modal-hdr h3{font-size:14px;font-weight:500;color:var(--text-primary)}
+.close-btn{background:none;border:none;cursor:pointer;color:var(--text-secondary);font-size:20px;display:flex;align-items:center;padding:2px}
+.close-btn:hover{color:var(--text-primary)}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:12px;color:var(--text-secondary);margin-bottom:3px}
+.form-group input,.form-group select{width:100%;padding:8px 10px;font-size:13px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-primary);color:var(--text-primary);outline:none}
+.form-group input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(26,115,232,.15)}
+.form-group input.err{border-color:var(--red)}
+.err-msg{font-size:11px;color:var(--red-text);margin-top:3px;display:none}
+.err-msg.show{display:block}
+.alert{padding:9px 13px;border-radius:var(--radius);font-size:12px;display:flex;align-items:flex-start;gap:7px;margin-bottom:12px;line-height:1.5}
+.alert i{font-size:15px;flex-shrink:0;margin-top:1px}
+.alert-success{background:var(--green-light);color:var(--green-text)}
+.alert-error{background:var(--red-light);color:var(--red-text)}
+.alert-info{background:var(--blue-light);color:var(--blue-text)}
+.hidden{display:none!important}
+.btn-row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.btn-primary{padding:8px 16px;background:var(--blue);color:#fff;border:none;border-radius:var(--radius);font-size:13px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:5px}
+.btn-primary:hover{background:var(--blue-text)}
+.btn-secondary{padding:8px 16px;background:none;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;cursor:pointer;color:var(--text-primary);display:inline-flex;align-items:center;gap:5px}
+.btn-secondary:hover{background:var(--bg-secondary)}
+.btn-danger{padding:8px 16px;background:var(--red);color:#fff;border:none;border-radius:var(--radius);font-size:13px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:5px}
+.btn-danger:hover{background:var(--red-text)}
+.btn-sm{padding:4px 10px;font-size:11px}
+.step-bar{display:flex;align-items:center;gap:0;margin-bottom:18px}
+.step{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;border:2px solid var(--border);color:var(--text-tertiary);background:var(--bg-primary);flex-shrink:0}
+.step.active{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.step.done{border-color:var(--green);color:var(--green-text);background:var(--green-light)}
+.step-line{flex:1;height:2px;background:var(--border)}
+.step-line.done{background:var(--green)}
+.suggestion{padding:7px 12px;background:var(--bg-secondary);border-radius:var(--radius);font-size:12px;cursor:pointer;color:var(--text-secondary);border:1px solid var(--border);margin-bottom:5px}
+.suggestion:hover{background:var(--blue-light);color:var(--blue-text);border-color:var(--blue)}
+.dup-card{border:1px solid var(--border);border-radius:var(--radius-lg);padding:13px;margin-bottom:10px}
+.dup-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.dup-files{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dup-file{border:1px solid var(--border);border-radius:var(--radius);padding:10px;text-align:center}
+.dup-file i{font-size:30px;color:var(--red);margin-bottom:4px;display:block}
+.dup-file-name{font-size:11px;font-weight:500;color:var(--text-primary);margin-bottom:6px}
+.dup-file-btns{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.bar-chart{margin-bottom:14px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.bar-label{font-size:12px;color:var(--text-secondary);width:60px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:14px;background:var(--bg-secondary);border-radius:7px;overflow:hidden}
+.bar-fill{height:100%;border-radius:7px;background:var(--blue)}
+.bar-val{font-size:12px;color:var(--text-tertiary);width:24px;flex-shrink:0}
+.action-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.action-card{border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.action-card:hover{border-color:var(--blue);background:var(--blue-light)}
+.action-card i{font-size:26px;color:var(--blue);margin-bottom:5px;display:block}
+.action-card p{font-size:11px;color:var(--text-secondary);line-height:1.4}
+.sum-type-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.sum-type{border:1px solid var(--border);border-radius:var(--radius-lg);padding:13px 10px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.sum-type:hover,.sum-type.selected{border-color:var(--blue);background:var(--blue-light)}
+.sum-type i{font-size:26px;color:var(--blue);margin-bottom:5px;display:block}
+.sum-type p{font-size:12px;color:var(--text-secondary);line-height:1.4}
+.result-box{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:14px;margin-top:10px}
+.result-box p{font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:4px}
+.result-box p:last-child{margin-bottom:0}
+.voice-wave{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:40px;margin:12px 0}
+.wave-bar{width:4px;background:var(--blue);border-radius:2px;animation:wave 1s ease-in-out infinite}
+.wave-bar:nth-child(2){animation-delay:.1s}.wave-bar:nth-child(3){animation-delay:.2s}
+.wave-bar:nth-child(4){animation-delay:.3s}.wave-bar:nth-child(5){animation-delay:.4s}
+.wave-bar:nth-child(6){animation-delay:.2s}.wave-bar:nth-child(7){animation-delay:.1s}
+@keyframes wave{0%,100%{height:4px}50%{height:28px}}
+.dot-red{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;margin-right:4px}
+.file-result-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-lg);margin-top:10px}
+.file-result-row i{font-size:32px;color:var(--yellow);flex-shrink:0}
+@media(max-width:640px){
+  .app{flex-direction:column;height:auto;min-height:100vh}
+  .sidebar{width:100%;min-width:unset;flex-direction:row;flex-wrap:wrap;padding:8px;gap:4px;overflow-x:auto}
+  .logo{display:none}
+  .btn-new{margin:0;padding:6px 10px;font-size:12px}
+  .nav-item{padding:6px 10px;border-radius:var(--radius);margin-right:0;font-size:12px}
+  .nav-item span{display:none}
+  .nav-label{display:none}
+  .main{min-height:0}
+  .action-cards{grid-template-columns:1fr 1fr}
+  .dup-files{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
 
-  			My Bonnie lies over the sea.
+<div class="app" id="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo"><i class="ti ti-brand-google-drive"></i> Drive</div>
+    <button class="btn-new" onclick="openNew()"><i class="ti ti-plus"></i> <span>Nuevo</span></button>
+    <div class="nav-item active" id="nav-home" onclick="goScreen('home')"><i class="ti ti-home"></i> <span>Inicio</span></div>
+    <div class="nav-item" id="nav-drive" onclick="goScreen('home')"><i class="ti ti-database"></i> <span>Mi unidad</span></div>
+    <div class="nav-item" id="nav-comp" onclick="goScreen('home')"><i class="ti ti-users"></i> <span>Compartidos</span></div>
+    <div class="nav-label">Funciones IA</div>
+    <div class="nav-item" id="nav-voice" onclick="goScreen('voice')"><i class="ti ti-microphone"></i> <span>Asistente voz</span></div>
+    <div class="nav-item" id="nav-clean" onclick="goScreen('clean')"><i class="ti ti-sparkles"></i> <span>Limpieza</span></div>
+    <div class="nav-item" id="nav-analytics" onclick="goScreen('analytics')"><i class="ti ti-chart-bar"></i> <span>Análisis</span></div>
+    <div class="nav-item" id="nav-summary" onclick="goScreen('summary')"><i class="ti ti-file-text"></i> <span>Resumen auto.</span></div>
+    <div class="nav-item" id="nav-secure" onclick="goScreen('secure')"><i class="ti ti-lock"></i> <span>Carpeta segura</span></div>
+    <div class="nav-label" style="margin-top:auto"></div>
+    <div class="nav-item" onclick="goScreen('home')"><i class="ti ti-clock"></i> <span>Recientes</span></div>
+    <div class="nav-item" onclick="goScreen('home')"><i class="ti ti-star"></i> <span>Destacados</span></div>
+  </div>
 
-  			My Bonnie lies over the ocean.
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="search-box">
+        <i class="ti ti-search"></i>
+        <input type="text" placeholder="Buscar en Drive..." id="main-search" onkeydown="if(event.key==='Enter')doSearch()">
+      </div>
+      <button class="mic-btn" id="global-mic" onclick="openVoiceModal()" title="Buscar por voz"><i class="ti ti-microphone"></i></button>
+      <div class="user-avatar">US</div>
+    </div>
 
-  			Oh, bring back my Bonnie to me.
-		</p> 
-        	<pre>
-		   My Bonnie lies over the ocean.
+    <div class="content">
 
-		   My Bonnie lies over the sea.
+      <!-- HOME -->
+      <div class="screen active" id="screen-home">
+        <div class="section-title" onclick="toggleSection('sec-folders','ico-folders')">
+          <i class="ti ti-chevron-down chevron open" id="ico-folders"></i> Carpetas sugeridas
+        </div>
+        <div id="sec-folders">
+          <div class="folder-chips">
+            <div class="folder-chip"><i class="ti ti-folder"></i> Trabajo <span style="margin-left:2px">×</span></div>
+            <div class="folder-chip"><i class="ti ti-folder"></i> Estudio <span style="margin-left:2px">×</span></div>
+            <div class="folder-chip"><i class="ti ti-folder"></i> Personal <span style="margin-left:2px">×</span></div>
+          </div>
+        </div>
+        <div class="section-title" onclick="toggleSection('sec-files','ico-files')">
+          <i class="ti ti-chevron-down chevron open" id="ico-files"></i> Archivos sugeridos
+        </div>
+        <div id="sec-files">
+          <table class="file-table">
+            <thead><tr><th>Nombre</th><th>Motivo</th><th>Modificado</th></tr></thead>
+            <tbody>
+              <tr><td><i class="ti ti-file-type-pdf fi-pdf"></i>Informe_final.pdf</td><td><span class="badge badge-blue">Abierto hoy 18:00</span></td><td style="font-size:11px;color:var(--text-tertiary)">Hace 2h</td></tr>
+              <tr><td><i class="ti ti-file-type-doc fi-doc"></i>Tesis_v3.docx</td><td><span class="badge badge-blue">Modificado ayer</span></td><td style="font-size:11px;color:var(--text-tertiary)">Ayer</td></tr>
+              <tr><td><i class="ti ti-file-spreadsheet fi-xls"></i>Presupuesto.xlsx</td><td><span class="badge badge-blue">Compartido contigo</span></td><td style="font-size:11px;color:var(--text-tertiary)">Hace 3d</td></tr>
+              <tr><td><i class="ti ti-file-type-pdf fi-pdf"></i>Informe_final (copia).pdf</td><td><span class="badge badge-red"><span class="dot-red"></span>Duplicado detectado</span></td><td style="font-size:11px;color:var(--text-tertiary)">Hace 3d</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-		   My Bonnie lies over the ocean.
-   
-		   Oh, bring back my Bonnie to me.
-		</pre>
+      <!-- VOICE -->
+      <div class="screen" id="screen-voice">
+        <div class="page-header">
+          <i class="ti ti-microphone"></i><h2>Asistente de voz</h2>
+          <span class="badge badge-blue" style="margin-left:auto">Historia 7</span>
+        </div>
+        <div id="vs-1">
+          <div class="step-bar"><div class="step active" id="sv1">1</div><div class="step-line"></div><div class="step" id="sv2">2</div><div class="step-line"></div><div class="step" id="sv3">3</div></div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">Escribe un comando o activa el micrófono:</p>
+          <div style="display:flex;gap:8px;margin-bottom:10px">
+            <div class="search-box" style="flex:1"><i class="ti ti-search"></i><input type="text" placeholder='"Busca mi trabajo de marketing"' id="voice-input"></div>
+            <button class="mic-btn" id="voice-mic" onclick="startVoice()" title="Activar micrófono"><i class="ti ti-microphone"></i></button>
+          </div>
+          <div id="voice-err" class="alert alert-error hidden"><i class="ti ti-alert-circle"></i>Debes ingresar un comando o activar el micrófono.</div>
+          <p style="font-size:11px;color:var(--text-tertiary);margin-bottom:7px">Sugerencias:</p>
+          <div class="suggestion" onclick="setCmd(this.textContent)">Busca mi trabajo de marketing</div>
+          <div class="suggestion" onclick="setCmd(this.textContent)">Elimina duplicados</div>
+          <div class="suggestion" onclick="setCmd(this.textContent)">Resume este documento</div>
+          <div class="suggestion" onclick="setCmd(this.textContent)">Muestra mis archivos de esta semana</div>
+          <div class="btn-row"><button class="btn-primary" onclick="doVoice()"><i class="ti ti-search"></i> Buscar</button></div>
+        </div>
+        <div id="vs-2" class="hidden">
+          <div class="step-bar"><div class="step done"><i class="ti ti-check" style="font-size:11px"></i></div><div class="step-line done"></div><div class="step active">2</div><div class="step-line"></div><div class="step">3</div></div>
+          <div class="alert alert-success"><i class="ti ti-check-circle"></i>Archivo encontrado para: "<span id="v-query"></span>"</div>
+          <div class="section-title"><i class="ti ti-chevron-down chevron open"></i> Archivos encontrados</div>
+          <table class="file-table" style="margin-bottom:14px">
+            <thead><tr><th>Nombre</th><th>Última modificación</th></tr></thead>
+            <tbody><tr><td><i class="ti ti-file-type-pdf fi-pdf"></i><span id="v-result-name">Resultado.pdf</span></td><td style="font-size:11px;color:var(--text-tertiary)">Hoy 18:00</td></tr></tbody>
+          </table>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:7px">¿No es el archivo? Aquí tienes sugerencias:</p>
+          <table class="file-table">
+            <thead><tr><th>Nombre</th><th>Última modificación</th></tr></thead>
+            <tbody>
+              <tr><td><i class="ti ti-file-type-pdf fi-pdf"></i>Informe_v2.pdf</td><td style="font-size:11px;color:var(--text-tertiary)">Ayer</td></tr>
+              <tr><td><i class="ti ti-file-type-doc fi-doc"></i>Reporte_final.docx</td><td style="font-size:11px;color:var(--text-tertiary)">Hace 3d</td></tr>
+            </tbody>
+          </table>
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="resetVoice()"><i class="ti ti-refresh"></i> Nueva búsqueda</button>
+            <button class="btn-primary" onclick="openFile()"><i class="ti ti-external-link"></i> Abrir archivo</button>
+          </div>
+        </div>
+        <div id="vs-3" class="hidden">
+          <div class="step-bar"><div class="step done"><i class="ti ti-check" style="font-size:11px"></i></div><div class="step-line done"></div><div class="step done"><i class="ti ti-check" style="font-size:11px"></i></div><div class="step-line done"></div><div class="step active">3</div></div>
+          <div class="alert alert-success"><i class="ti ti-check-circle"></i>Archivo abierto correctamente.</div>
+          <div class="result-box">
+            <p><strong>Archivo:</strong> <span id="v-open-name"></span></p>
+            <p><strong>Comando:</strong> "<span id="v-open-cmd"></span>"</p>
+          </div>
+          <div class="btn-row"><button class="btn-secondary" onclick="resetVoice()"><i class="ti ti-arrow-left"></i> Volver</button></div>
+        </div>
+      </div>
 
-	</body>
+      <!-- CLEAN -->
+      <div class="screen" id="screen-clean">
+        <div class="page-header">
+          <i class="ti ti-sparkles"></i><h2>Limpieza inteligente</h2>
+          <span class="badge badge-blue" style="margin-left:auto">Historia 3</span>
+        </div>
+        <div id="cl-1">
+          <div class="step-bar"><div class="step active">1</div><div class="step-line"></div><div class="step" id="cls2">2</div><div class="step-line"></div><div class="step" id="cls3">3</div></div>
+          <div class="alert alert-info"><i class="ti ti-info-circle"></i>Se detectaron <strong>2 grupos de duplicados</strong> que ocupan 45 MB en total.</div>
+          <div class="dup-card" id="dup1-card">
+            <div class="dup-hdr">
+              <span style="font-size:13px;font-weight:500"><span class="dot-red"></span>Informe_final.pdf <span style="color:var(--text-tertiary);font-weight:400">(2 copias)</span></span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn-danger btn-sm" onclick="confirmDelete('dup1','Informe_final.pdf')"><i class="ti ti-trash"></i> Eliminar duplicados</button>
+                <button class="btn-secondary btn-sm" onclick="toggleDiff('dup1-diff')"><i class="ti ti-eye"></i> Ver diferencias</button>
+              </div>
+            </div>
+            <div id="dup1-diff" class="hidden">
+              <div class="dup-files">
+                <div class="dup-file"><i class="ti ti-file-type-pdf"></i><div class="dup-file-name">1. Informe_final.pdf</div><div class="dup-file-btns"><button class="btn-danger btn-sm" onclick="confirmDelete('dup1','Informe_final.pdf')">Eliminar</button><button class="btn-secondary btn-sm" onclick="doRename()">Renombrar</button></div></div>
+                <div class="dup-file"><i class="ti ti-file-type-pdf"></i><div class="dup-file-name">2. Informe_final.pdf</div><div class="dup-file-btns"><button class="btn-danger btn-sm" onclick="confirmDelete('dup1','Informe_final.pdf')">Eliminar</button><button class="btn-secondary btn-sm" onclick="doRename()">Renombrar</button></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="dup-card" id="dup2-card">
+            <div class="dup-hdr">
+              <span style="font-size:13px;font-weight:500"><span class="dot-red"></span>Tesis_borrador.docx <span style="color:var(--text-tertiary);font-weight:400">(2 copias)</span></span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn-danger btn-sm" onclick="confirmDelete('dup2','Tesis_borrador.docx')"><i class="ti ti-trash"></i> Eliminar duplicados</button>
+                <button class="btn-secondary btn-sm" onclick="toggleDiff('dup2-diff')"><i class="ti ti-eye"></i> Ver diferencias</button>
+              </div>
+            </div>
+            <div id="dup2-diff" class="hidden">
+              <div class="dup-files">
+                <div class="dup-file"><i class="ti ti-file-type-doc" style="color:var(--blue)"></i><div class="dup-file-name">1. Tesis_borrador.docx</div><div class="dup-file-btns"><button class="btn-danger btn-sm" onclick="confirmDelete('dup2','Tesis_borrador.docx')">Eliminar</button><button class="btn-secondary btn-sm" onclick="doRename()">Renombrar</button></div></div>
+                <div class="dup-file"><i class="ti ti-file-type-doc" style="color:var(--blue)"></i><div class="dup-file-name">2. Tesis_borrador.docx</div><div class="dup-file-btns"><button class="btn-danger btn-sm" onclick="confirmDelete('dup2','Tesis_borrador.docx')">Eliminar</button><button class="btn-secondary btn-sm" onclick="doRename()">Renombrar</button></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="cl-2" class="hidden">
+          <div class="step-bar"><div class="step done"><i class="ti ti-check" style="font-size:11px"></i></div><div class="step-line done"></div><div class="step active">2</div><div class="step-line"></div><div class="step">3</div></div>
+          <div class="alert alert-success"><i class="ti ti-check-circle"></i><span id="cl-success-txt"></span></div>
+          <div class="result-box"><p id="cl-result-detail"></p></div>
+          <div class="btn-row"><button class="btn-secondary" onclick="resetClean()"><i class="ti ti-refresh"></i> Revisar más duplicados</button></div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="screen" id="screen-analytics">
+        <div class="page-header"><i class="ti ti-chart-bar"></i><h2>Análisis inteligente</h2><span class="badge badge-blue" style="margin-left:auto">Historia 4</span></div>
+        <div class="section-title" onclick="toggleSection('an-prod','ico-an')">
+          <i class="ti ti-chevron-down chevron open" id="ico-an"></i> Panel de productividad
+        </div>
+        <div id="an-prod">
+          <div class="section-title" style="padding-left:14px" onclick="toggleSection('an-uso','ico-uso')">
+            <i class="ti ti-chevron-down chevron open" id="ico-uso"></i> Uso por carpeta
+          </div>
+          <div id="an-uso" style="padding-left:14px;margin-bottom:12px">
+            <div class="bar-chart">
+              <div class="bar-row"><span class="bar-label">Trabajo</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="bar-val">80</span></div>
+              <div class="bar-row"><span class="bar-label">Estudio</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><span class="bar-val">60</span></div>
+              <div class="bar-row"><span class="bar-label">Personal</span><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div><span class="bar-val">42</span></div>
+            </div>
+          </div>
+          <div class="section-title" style="padding-left:14px" onclick="toggleSection('an-act','ico-act')">
+            <i class="ti ti-chevron-down chevron open" id="ico-act"></i> Lista de actividad
+          </div>
+          <div id="an-act" style="padding-left:14px;margin-bottom:12px">
+            <p style="font-size:11px;color:var(--text-tertiary);margin-bottom:5px">Archivos más usados</p>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px"><span class="dot-red"></span><span style="font-size:13px">Informe.pdf</span><span class="badge badge-blue" style="margin-left:auto">12 aperturas</span></div>
+            <div style="display:flex;gap:20px;margin-bottom:10px">
+              <div><p style="font-size:11px;color:var(--text-tertiary);margin-bottom:3px">Carpeta más activa</p><div style="display:flex;align-items:center;gap:5px"><i class="ti ti-folder" style="color:var(--yellow);font-size:15px"></i><span style="font-size:13px">Estudio</span></div></div>
+              <div><p style="font-size:11px;color:var(--text-tertiary);margin-bottom:3px">Tiempo de uso</p><span style="font-size:13px;font-weight:500">2 horas</span></div>
+            </div>
+            <p style="font-size:11px;color:var(--text-tertiary);margin-bottom:5px">Documentos antiguos sin uso</p>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><i class="ti ti-folder" style="color:var(--yellow);font-size:15px"></i><span style="font-size:13px">Estudio_2023</span><span class="badge badge-warn" style="margin-left:auto">+180 días</span></div>
+            <div style="display:flex;align-items:center;gap:6px"><i class="ti ti-folder" style="color:var(--yellow);font-size:15px"></i><span style="font-size:13px">Proyectos_viejos</span><span class="badge badge-warn" style="margin-left:auto">+90 días</span></div>
+          </div>
+          <div class="section-title" style="padding-left:14px" onclick="toggleSection('an-acc','ico-acc')">
+            <i class="ti ti-chevron-down chevron open" id="ico-acc"></i> Acciones clave
+          </div>
+          <div id="an-acc" style="padding-left:14px">
+            <div class="action-cards">
+              <div class="action-card" onclick="goScreen('clean')"><i class="ti ti-folder-check"></i><p>Organiza esta carpeta</p></div>
+              <div class="action-card" onclick="goScreen('clean')"><i class="ti ti-copy-off"></i><p>Elimina archivos duplicados</p></div>
+              <div class="action-card" onclick="archiveOld()"><i class="ti ti-archive"></i><p>Archiva documentos antiguos</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="screen" id="screen-summary">
+        <div class="page-header"><i class="ti ti-file-text"></i><h2>Resumen automático de documentos</h2><span class="badge badge-blue" style="margin-left:auto">Historia 2</span></div>
+        <div id="sum-1">
+          <div class="step-bar"><div class="step active">1</div><div class="step-line"></div><div class="step">2</div><div class="step-line"></div><div class="step">3</div></div>
+          <div class="section-title"><i class="ti ti-chevron-down chevron open"></i> Seleccione el archivo a resumir</div>
+          <div id="sum-err" class="alert alert-error hidden"><i class="ti ti-alert-circle"></i>Debes seleccionar un archivo antes de continuar.</div>
+          <table class="file-table" style="margin-bottom:14px">
+            <thead><tr><th></th><th>Nombre</th><th>Tamaño</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><input type="radio" name="sumfile" value="Informe_final.pdf" onchange="sumFileSelected=this.value"></td><td><i class="ti ti-file-type-pdf fi-pdf"></i>Informe_final.pdf</td><td style="font-size:11px;color:var(--text-tertiary)">1.2 MB</td><td><button class="btn-primary btn-sm" onclick="pickAndSummarize('Informe_final.pdf')">Resumir</button></td></tr>
+              <tr><td><input type="radio" name="sumfile" value="Tesis_v3.docx" onchange="sumFileSelected=this.value"></td><td><i class="ti ti-file-type-doc fi-doc"></i>Tesis_v3.docx</td><td style="font-size:11px;color:var(--text-tertiary)">3.4 MB</td><td><button class="btn-primary btn-sm" onclick="pickAndSummarize('Tesis_v3.docx')">Resumir</button></td></tr>
+            </tbody>
+          </table>
+          <div class="btn-row"><button class="btn-primary" onclick="goSum2()">Continuar <i class="ti ti-arrow-right"></i></button></div>
+        </div>
+        <div id="sum-2" class="hidden">
+          <div class="step-bar"><div class="step done"><i class="ti ti-check" style="font-size:11px"></i></div><div class="step-line done"></div><div class="step active">2</div><div class="step-line"></div><div class="step">3</div></div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">Archivo: <strong id="sum-file-lbl"></strong> — Elige el tipo de resumen:</p>
+          <div id="sum-type-err" class="alert alert-error hidden"><i class="ti ti-alert-circle"></i>Debes seleccionar un tipo de resumen.</div>
+          <div class="sum-type-grid">
+            <div class="sum-type" id="st1" onclick="pickSumType('Resaltar puntos principales','st1')"><i class="ti ti-list"></i><p>Resaltar puntos principales</p></div>
+            <div class="sum-type" id="st2" onclick="pickSumType('Insertar resumen ejecutivo','st2')"><i class="ti ti-file-check"></i><p>Insertar resumen ejecutivo</p></div>
+            <div class="sum-type" id="st3" onclick="pickSumType('Nuevo documento de resumen','st3')"><i class="ti ti-file-plus"></i><p>Nuevo documento de resumen</p></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="backSum1()"><i class="ti ti-arrow-left"></i> Volver</button>
+            <button class="btn-primary" onclick="goSum3()">Generar resumen</button>
+          </div>
+        </div>
+        <div id="sum-3" class="hidden">
+          <div class="step-bar"><div class="step done"><i class="ti ti-check" style="font-size:11px"></i></div><div class="step-line done"></div><div class="step done"><i class="ti ti-check" style="font-size:11px"></i></div><div class="step-line done"></div><div class="step active">3</div></div>
+          <div class="alert alert-success"><i class="ti ti-check-circle"></i>Resumen generado exitosamente.</div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">Tipo: <strong id="sum-type-lbl"></strong></p>
+          <div class="file-result-row">
+            <i class="ti ti-folder"></i>
+            <div style="flex:1"><p style="font-size:13px;font-weight:500" id="sum-result-name"></p><p style="font-size:11px;color:var(--text-tertiary)">Creado ahora mismo en Mi unidad</p></div>
+            <button class="btn-primary btn-sm"><i class="ti ti-eye"></i> Ver</button>
+          </div>
+          <div class="btn-row" style="margin-top:14px"><button class="btn-secondary" onclick="resetSum()"><i class="ti ti-refresh"></i> Nuevo resumen</button></div>
+        </div>
+      </div>
+
+      <!-- SECURE -->
+      <div class="screen" id="screen-secure">
+        <div class="page-header"><i class="ti ti-lock"></i><h2>Carpeta segura</h2><span class="badge badge-blue" style="margin-left:auto">Historia 5</span></div>
+        <div id="sec-1">
+          <div class="step-bar"><div class="step active">1</div><div class="step-line"></div><div class="step">2</div><div class="step-line"></div><div class="step">3</div></div>
+          <div class="folder-chips" style="margin-bottom:14px">
+            <div class="folder-chip"><i class="ti ti-folder"></i> carpeta 1 ×</div>
+          </div>
+          <div class="section-title"><i class="ti ti-chevron-down chevron open"></i> Nueva carpeta segura</div>
+          <div class="form-group">
+            <label>Nombre de la carpeta *</label>
+            <input type="text" id="sec-name" placeholder="Ej: Documentos privados">
+            <div class="err-msg" id="sec-name-err">El nombre es obligatorio.</div>
+          </div>
+          <div class="form-group">
+            <label>Contraseña * (mínimo 6 caracteres)</label>
+            <input type="password" id="sec-pass" placeholder="Contraseña">
+            <div class="err-msg" id="sec-pass-err">La contraseña debe tener al menos 6 caracteres.</div>
+          </div>
+          <div class="form-group">
+            <label>Confirmar contraseña *</label>
+            <input type="password" id="sec-pass2" placeholder="Repite la contraseña">
+            <div class="err-msg" id="sec-pass2-err">Las contraseñas no coinciden.</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="secMove()">Mover documentos</button>
+            <button class="btn-primary" onclick="createSec()">Crear <i class="ti ti-lock"></i></button>
+          </div>
+        </div>
+        <div id="sec-2" class="hidden">
+          <div class="step-bar"><div class="step done"><i class="ti ti-check" style="font-size:11px"></i></div><div class="step-line done"></div><div class="step active">2</div><div class="step-line"></div><div class="step">3</div></div>
+          <div class="alert alert-info"><i class="ti ti-info-circle"></i>Selecciona los archivos a mover a "<span id="sec-folder-lbl"></span>".</div>
+          <table class="file-table" style="margin-bottom:10px">
+            <thead><tr><th></th><th>Nombre</th><th>Tamaño</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" class="sec-chk"></td><td><i class="ti ti-file-type-pdf fi-pdf"></i>Contrato.pdf</td><td style="font-size:11px;color:var(--text-tertiary)">0.8 MB</td></tr>
+              <tr><td><input type="checkbox" class="sec-chk"></td><td><i class="ti ti-file-type-doc fi-doc"></i>Pasaporte_datos.docx</td><td style="font-size:11px;color:var(--text-tertiary)">0.2 MB</td></tr>
+              <tr><td><input type="checkbox" class="sec-chk"></td><td><i class="ti ti-file-spreadsheet fi-xls"></i>Finanzas_personales.xlsx</td><td style="font-size:11px;color:var(--text-tertiary)">1.1 MB</td></tr>
+            </tbody>
+          </table>
+          <div id="sec-chk-err" class="alert alert-error hidden"><i class="ti ti-alert-circle"></i>Selecciona al menos un archivo.</div>
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="backSec()"><i class="ti ti-arrow-left"></i> Volver</button>
+            <button class="btn-primary" onclick="confirmMove()">Mover archivos <i class="ti ti-arrow-right"></i></button>
+          </div>
+        </div>
+        <div id="sec-3" class="hidden">
+          <div class="step-bar"><div class="step done"><i class="ti ti-check" style="font-size:11px"></i></div><div class="step-line done"></div><div class="step done"><i class="ti ti-check" style="font-size:11px"></i></div><div class="step-line done"></div><div class="step active">3</div></div>
+          <div class="alert alert-success"><i class="ti ti-check-circle"></i>Carpeta segura creada y archivos protegidos.</div>
+          <div style="text-align:center;padding:18px 0">
+            <i class="ti ti-lock" style="font-size:48px;color:var(--yellow);display:block;margin-bottom:8px"></i>
+            <p style="font-size:15px;font-weight:500" id="sec-final-name"></p>
+            <p style="font-size:12px;color:var(--text-tertiary);margin-top:4px">Solo accesible con contraseña</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="resetSec()"><i class="ti ti-plus"></i> Nueva carpeta</button>
+            <button class="btn-primary" onclick="openAccess()"><i class="ti ti-lock-open"></i> Acceder</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- VOICE MODAL -->
+<div class="overlay hidden" id="modal-voice">
+  <div class="modal" style="text-align:center;padding:28px 22px">
+    <div class="modal-hdr"><div style="width:20px;height:20px;border-radius:50%;background:var(--red)"></div><span style="font-size:13px;color:var(--text-secondary)">Escuchando…</span><button class="close-btn" onclick="closeModal('modal-voice')"><i class="ti ti-x"></i></button></div>
+    <i class="ti ti-volume" style="font-size:44px;color:var(--text-secondary);display:block;margin-bottom:8px"></i>
+    <div class="voice-wave"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
+    <p style="font-size:14px;font-weight:500;margin-bottom:10px">Archivo encontrado…</p>
+    <p style="font-size:12px;color:var(--text-tertiary);margin-bottom:12px">Di un comando como:</p>
+    <div class="suggestion" onclick="useModalCmd(this.textContent)">Busca mi trabajo de marketing</div>
+    <div class="suggestion" onclick="useModalCmd(this.textContent)">Elimina duplicados</div>
+    <div class="suggestion" onclick="useModalCmd(this.textContent)">Resume este documento</div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="overlay hidden" id="modal-confirm">
+  <div class="modal">
+    <div class="modal-hdr"><h3 id="conf-title">Confirmar</h3><button class="close-btn" onclick="closeModal('modal-confirm')"><i class="ti ti-x"></i></button></div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:18px" id="conf-msg"></p>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="closeModal('modal-confirm')">Cancelar</button>
+      <button class="btn-danger" id="conf-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ACCESS MODAL -->
+<div class="overlay hidden" id="modal-access">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Acceder a carpeta segura</h3><button class="close-btn" onclick="closeModal('modal-access')"><i class="ti ti-x"></i></button></div>
+    <div style="text-align:center;margin-bottom:14px"><i class="ti ti-lock" style="font-size:36px;color:var(--yellow)"></i></div>
+    <div class="form-group">
+      <label>Contraseña *</label>
+      <input type="password" id="access-pass" placeholder="Ingresa tu contraseña">
+      <div class="err-msg" id="access-err">Contraseña incorrecta. Intenta nuevamente.</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="closeModal('modal-access')">Cancelar</button>
+      <button class="btn-primary" onclick="doAccess()">Acceder</button>
+    </div>
+  </div>
+</div>
+
+<!-- RENAME MODAL -->
+<div class="overlay hidden" id="modal-rename">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Renombrar archivo</h3><button class="close-btn" onclick="closeModal('modal-rename')"><i class="ti ti-x"></i></button></div>
+    <div class="form-group"><label>Nuevo nombre *</label><input type="text" id="rename-input" placeholder="Nombre del archivo"><div class="err-msg" id="rename-err">El nombre no puede estar vacío.</div></div>
+    <div class="btn-row"><button class="btn-secondary" onclick="closeModal('modal-rename')">Cancelar</button><button class="btn-primary" onclick="doRenameConfirm()">Guardar</button></div>
+  </div>
+</div>
+
+<script>
+var sumFileSelected='';
+var sumTypeSelected='';
+var secFolderName='';
+var voiceCmd='';
+
+function goScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  var el=document.getElementById('screen-'+id);
+  if(el)el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  var nav=document.getElementById('nav-'+id);
+  if(nav)nav.classList.add('active');
+}
+function toggleSection(id,iconId){
+  var el=document.getElementById(id);
+  if(!el)return;
+  var hidden=el.style.display==='none';
+  el.style.display=hidden?'':'none';
+  if(iconId){var ic=document.getElementById(iconId);if(ic){ic.classList.toggle('open',hidden);ic.classList.toggle('closed',!hidden);}}
+}
+function closeModal(id){document.getElementById(id).classList.add('hidden');}
+function showConfirm(title,msg,cb){
+  document.getElementById('conf-title').textContent=title;
+  document.getElementById('conf-msg').textContent=msg;
+  document.getElementById('conf-ok').onclick=function(){closeModal('modal-confirm');if(cb)cb();};
+  document.getElementById('modal-confirm').classList.remove('hidden');
+}
+function openNew(){showConfirm('Crear nuevo archivo','¿Qué tipo de archivo deseas crear?',function(){});}
+function openVoiceModal(){document.getElementById('modal-voice').classList.remove('hidden');}
+function useModalCmd(cmd){closeModal('modal-voice');goScreen('voice');document.getElementById('voice-input').value=cmd;}
+function setCmd(cmd){document.getElementById('voice-input').value=cmd;}
+function startVoice(){
+  var mic=document.getElementById('voice-mic');
+  mic.classList.add('active');
+  setTimeout(function(){mic.classList.remove('active');document.getElementById('voice-input').value='Busca mi trabajo de marketing';},1400);
+}
+function doSearch(){
+  var q=document.getElementById('main-search').value.trim();
+  if(!q)return;
+  goScreen('voice');
+  document.getElementById('voice-input').value=q;
+  doVoice();
+}
+function doVoice(){
+  var q=document.getElementById('voice-input').value.trim();
+  if(!q){document.getElementById('voice-err').classList.remove('hidden');return;}
+  document.getElementById('voice-err').classList.add('hidden');
+  voiceCmd=q;
+  var name=q.toLowerCase().includes('marketing')?'Trabajo_marketing.pdf':q.toLowerCase().includes('tesis')?'Tesis_v3.docx':'Informe_final.pdf';
+  document.getElementById('v-query').textContent=q;
+  document.getElementById('v-result-name').textContent=name;
+  document.getElementById('vs-1').classList.add('hidden');
+  document.getElementById('vs-2').classList.remove('hidden');
+}
+function openFile(){
+  document.getElementById('v-open-name').textContent=document.getElementById('v-result-name').textContent;
+  document.getElementById('v-open-cmd').textContent=voiceCmd;
+  document.getElementById('vs-2').classList.add('hidden');
+  document.getElementById('vs-3').classList.remove('hidden');
+}
+function resetVoice(){
+  document.getElementById('voice-input').value='';
+  document.getElementById('voice-err').classList.add('hidden');
+  document.getElementById('vs-1').classList.remove('hidden');
+  document.getElementById('vs-2').classList.add('hidden');
+  document.getElementById('vs-3').classList.add('hidden');
+}
+function toggleDiff(id){var el=document.getElementById(id);el.classList.toggle('hidden');}
+function confirmDelete(dupId,name){
+  showConfirm('Eliminar duplicados','¿Eliminar todas las copias de "'+name+'" excepto la más reciente?',function(){
+    var card=document.getElementById(dupId+'-card');
+    if(card)card.remove();
+    var remaining=document.querySelectorAll('#cl-1 .dup-card').length;
+    if(remaining===0){
+      document.getElementById('cl-success-txt').textContent='Todos los duplicados eliminados. Se liberaron 45 MB.';
+      document.getElementById('cl-result-detail').textContent='Las copias más recientes fueron conservadas. El resto fue movido a la papelera de Drive.';
+      document.getElementById('cl-1').classList.add('hidden');
+      document.getElementById('cl-2').classList.remove('hidden');
+    } else {
+      document.getElementById('cl-success-txt').textContent='"'+name+'" eliminado. Se liberaron 22.5 MB.';
+      document.getElementById('cl-result-detail').textContent='Copia más reciente conservada. El resto fue a la papelera.';
+      document.getElementById('cl-1').classList.add('hidden');
+      document.getElementById('cl-2').classList.remove('hidden');
+    }
+  });
+}
+function doRename(){document.getElementById('rename-input').value='';document.getElementById('rename-err').classList.remove('show');document.getElementById('modal-rename').classList.remove('hidden');}
+function doRenameConfirm(){
+  var v=document.getElementById('rename-input').value.trim();
+  if(!v){document.getElementById('rename-err').classList.add('show');return;}
+  closeModal('modal-rename');
+}
+function resetClean(){
+  location.reload();
+}
+function archiveOld(){showConfirm('Archivar documentos antiguos','¿Mover los 2 documentos sin uso (+90 días) a la carpeta Archivo?',function(){var a=document.querySelector('#an-acc');if(a){a.innerHTML='<div class="alert alert-success" style="margin-top:8px"><i class="ti ti-check-circle"></i>2 documentos archivados exitosamente.</div>';}});}
+function pickAndSummarize(name){sumFileSelected=name;document.querySelectorAll('input[name="sumfile"]').forEach(r=>{r.checked=r.value===name;});goSum2();}
+function goSum2(){
+  if(!sumFileSelected){document.getElementById('sum-err').classList.remove('hidden');return;}
+  document.getElementById('sum-err').classList.add('hidden');
+  document.getElementById('sum-file-lbl').textContent=sumFileSelected;
+  document.getElementById('sum-1').classList.add('hidden');
+  document.getElementById('sum-2').classList.remove('hidden');
+}
+function backSum1(){document.getElementById('sum-2').classList.add('hidden');document.getElementById('sum-1').classList.remove('hidden');sumTypeSelected='';document.querySelectorAll('.sum-type').forEach(t=>t.classList.remove('selected'));}
+function pickSumType(label,id){sumTypeSelected=label;document.querySelectorAll('.sum-type').forEach(t=>t.classList.remove('selected'));document.getElementById(id).classList.add('selected');document.getElementById('sum-type-err').classList.add('hidden');}
+function goSum3(){
+  if(!sumTypeSelected){document.getElementById('sum-type-err').classList.remove('hidden');return;}
+  document.getElementById('sum-2').classList.add('hidden');
+  document.getElementById('sum-type-lbl').textContent=sumTypeSelected;
+  document.getElementById('sum-result-name').textContent='Resumen_'+sumFileSelected;
+  document.getElementById('sum-3').classList.remove('hidden');
+}
+function resetSum(){sumFileSelected='';sumTypeSelected='';document.querySelectorAll('input[name="sumfile"]').forEach(r=>r.checked=false);document.querySelectorAll('.sum-type').forEach(t=>t.classList.remove('selected'));document.getElementById('sum-3').classList.add('hidden');document.getElementById('sum-2').classList.add('hidden');document.getElementById('sum-1').classList.remove('hidden');}
+function validateSec(){
+  var name=document.getElementById('sec-name').value.trim();
+  var pass=document.getElementById('sec-pass').value;
+  var pass2=document.getElementById('sec-pass2').value;
+  var ok=true;
+  if(!name){document.getElementById('sec-name').classList.add('err');document.getElementById('sec-name-err').classList.add('show');ok=false;}
+  else{document.getElementById('sec-name').classList.remove('err');document.getElementById('sec-name-err').classList.remove('show');}
+  if(pass.length<6){document.getElementById('sec-pass').classList.add('err');document.getElementById('sec-pass-err').classList.add('show');ok=false;}
+  else{document.getElementById('sec-pass').classList.remove('err');document.getElementById('sec-pass-err').classList.remove('show');}
+  if(pass!==pass2){document.getElementById('sec-pass2').classList.add('err');document.getElementById('sec-pass2-err').classList.add('show');ok=false;}
+  else{document.getElementById('sec-pass2').classList.remove('err');document.getElementById('sec-pass2-err').classList.remove('show');}
+  return ok;
+}
+function createSec(){if(!validateSec())return;secFolderName=document.getElementById('sec-name').value.trim();document.getElementById('sec-1').classList.add('hidden');document.getElementById('sec-folder-lbl').textContent=secFolderName;document.getElementById('sec-2').classList.remove('hidden');}
+function secMove(){if(!validateSec())return;secFolderName=document.getElementById('sec-name').value.trim();document.getElementById('sec-1').classList.add('hidden');document.getElementById('sec-folder-lbl').textContent=secFolderName;document.getElementById('sec-2').classList.remove('hidden');}
+function backSec(){document.getElementById('sec-2').classList.add('hidden');document.getElementById('sec-1').classList.remove('hidden');}
+function confirmMove(){
+  var checked=document.querySelectorAll('.sec-chk:checked').length;
+  if(checked===0){document.getElementById('sec-chk-err').classList.remove('hidden');return;}
+  document.getElementById('sec-chk-err').classList.add('hidden');
+  document.getElementById('sec-2').classList.add('hidden');
+  document.getElementById('sec-final-name').textContent=secFolderName;
+  document.getElementById('sec-3').classList.remove('hidden');
+}
+function resetSec(){document.getElementById('sec-name').value='';document.getElementById('sec-pass').value='';document.getElementById('sec-pass2').value='';document.getElementById('sec-3').classList.add('hidden');document.getElementById('sec-2').classList.add('hidden');document.getElementById('sec-1').classList.remove('hidden');}
+function openAccess(){document.getElementById('access-pass').value='';document.getElementById('access-err').classList.remove('show');document.getElementById('modal-access').classList.remove('hidden');}
+function doAccess(){
+  var p=document.getElementById('access-pass').value;
+  var real=document.getElementById('sec-pass').value;
+  if(p===real&&p.length>0){closeModal('modal-access');showConfirm('Acceso concedido','Abriendo "'+secFolderName+'" — acceso verificado.',function(){});}
+  else{document.getElementById('access-err').classList.add('show');}
+}
+</script>
+</body>
 </html>
-
-
-
